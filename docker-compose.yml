@@ -1,0 +1,78 @@
+services:
+  # Target Data Warehouse (PostgreSQL)
+  postgres_dw:
+    image: postgres:16-alpine
+    container_name: etl_postgres_dw
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: production_dw
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata_dw:/var/lib/postgresql/data
+      - ./docker/init_dw.sql:/docker-entrypoint-initdb.d/init_dw.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d production_dw"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Source Relational Database (Legacy PostgreSQL source)
+  postgres_source:
+    image: postgres:16-alpine
+    container_name: etl_postgres_source
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_DB: legacy_source_db
+    ports:
+      - "5434:5432"
+    volumes:
+      - pgdata_source:/var/lib/postgresql/data
+      - ./docker/init_source.sql:/docker-entrypoint-initdb.d/init_source.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d legacy_source_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Mock REST API service for Source B
+  mock_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: etl_mock_api
+    command: ["python", "scripts/mock_api_server.py", "--host", "0.0.0.0", "--port", "8000"]
+    ports:
+      - "8000:8000"
+    environment:
+      API_PORT: 8000
+    depends_on:
+      - postgres_dw
+
+  # ETL Pipeline Runner
+  etl_pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: etl_runner
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:postgrespassword@postgres_dw:5432/production_dw
+      SOURCE_DB_URL: postgresql+psycopg://postgres:postgrespassword@postgres_source:5432/legacy_source_db
+      API_BASE_URL: http://mock_api:8000/api/v1
+      LOG_LEVEL: INFO
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    depends_on:
+      postgres_dw:
+        condition: service_healthy
+      postgres_source:
+        condition: service_healthy
+      mock_api:
+        condition: service_started
+
+volumes:
+  pgdata_dw:
+  pgdata_source:
