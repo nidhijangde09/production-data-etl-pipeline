@@ -180,31 +180,35 @@ pipeline analytics.
 ```
 *Design preview only. The displayed graphics are illustrative and are
 not connected to live database metrics.*
+## Power BI dashboard
+
+The dashboard preview below illustrates the intended monitoring experience for the ETL pipeline, including source-data quality checks, the validation and quarantine flow, PostgreSQL warehouse monitoring, and pipeline analytics.
+
+### Dashboard preview
+
+<p align="center">
+  <img src="./docs/images/etl-pipeline-dashboard.png" alt="Enterprise Data Quality and ETL Pipeline Monitor dashboard preview" width="100%">
+</p>
+
+*Design preview only. The displayed graphics are illustrative and are not connected to live database metrics.*
+
+### Dashboard features
+
+1. **Raw Data & Quality Checks** — quality score, validation failures, missing values, and duplicate detection.
+2. **ETL Pipeline Monitoring** — extraction, staging, cleaning, validation, quarantine, and PostgreSQL batch upserts.
+3. **PostgreSQL Warehouse** — loaded records, quarantined records, and post-load validation.
+4. **Pipeline Analytics** — raw versus loaded records, execution history, and data-quality outcomes.
 
 ### Dashboard pages
 
-1.  **Executive Overview** --- sales, transaction volume, average order
-    value, revenue trend, and source contribution.
-2.  **Pipeline Monitoring** --- run count, success / partial-success /
-    failed runs, extracted / loaded / rejected rows, and run duration
-    (where available).
-3.  **Data Quality** --- accepted vs. quarantined records, rejection
-    rate, and failure reasons (where the corresponding columns are
-    exposed).
-4.  **Source Analysis** --- sales and record volume by source system,
-    payment method, product, and date.
+1. **Executive Overview** — sales, transaction volume, average order value, revenue trend, and source contribution.
+2. **Pipeline Monitoring** — run count, success / partial-success / failed runs, extracted / loaded / rejected rows, and run duration (where available).
+3. **Data Quality** — accepted vs. quarantined records, rejection rate, and failure reasons (where the corresponding columns are exposed).
+4. **Source Analysis** — sales and record volume by source system, payment method, product, and date.
 
-A Power BI implementation starter kit is included in
-[`powerbi/`](powerbi/README.md). It defines the PostgreSQL connection
-approach, suggested model relationships, DAX measures, dashboard pages,
-and a theme.
+A Power BI implementation starter kit is included in [`powerbi/`](powerbi/README.md). It defines the PostgreSQL connection approach, suggested model relationships, DAX measures, dashboard pages, and a theme.
 
-> The Power BI folder is a build-ready implementation guide and reusable
-> assets, not a compiled `.pbix` file. Open Power BI Desktop, connect to
-> your PostgreSQL instance, apply the model and measures, then save the
-> report as `.pbix`. Exact column names in audit tables should be
-> checked against your actual database schema before adding those
-> visuals.
+> The Power BI folder is a build-ready implementation guide and reusable assets, not a compiled `.pbix` file. Open Power BI Desktop, connect to your PostgreSQL instance, apply the model and measures, then save the report as `.pbix`. Exact column names in audit tables should be checked against your actual database schema before adding those visuals.
 
 ## Important interpretation notes
 
