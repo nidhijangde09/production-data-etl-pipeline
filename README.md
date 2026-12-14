@@ -187,7 +187,9 @@ The dashboard preview below illustrates the intended monitoring experience for t
 ### Dashboard preview
 
 <p align="center">
-  <img src="./docs/images/etl-pipeline-dashboard.png" alt="Enterprise Data Quality and ETL Pipeline Monitor dashboard preview" width="100%">
+  <img src="docs/images/etl-pipeline-dashboard.png.png"
+       alt="Enterprise Data Quality and ETL Pipeline Monitor"
+       width="100%">
 </p>
 
 *Design preview only. The displayed graphics are illustrative and are not connected to live database metrics.*
